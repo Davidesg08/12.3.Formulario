@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Formulario</h1>
+    <form  action="procesa.php" id="form" method="post" onsubmit="return validaFormulario()">
+        <p>
+        <label for="">Usuario:</label>
+        <input type="text" id="usuario" name="usuario">
+    </p>
+    <p>
+        <label for="">Contraseña:</label>
+        <input type="password" id="contra" name="contra">
+    </p>
+    <p>
+        <label for="">Repita Contraseña:</label>
+        <input type="password" id="contra2" name="contra2">
+    </p>
+    <input type="submit" value="Cambiar contraseña">
+    </form>
+
+    <script>
+         function validaFormulario(){
+        let usuarioAValidar = document.getElementById ("usuario").value;
+        if (usuarioAValidar.length > 5){
+       alert("El usuario debe ser tener un maximo de 5 caracteres");
+          return false;
+                }
+         let contrasenaAValidar = document.getElementById("contra").value;
+         let contra2 = document.getElementById("contra2").value;
+        if (contrasenaAValidar != contra2){
+       alert("La contraseña debe ser la misma");
+          return false;
+                }
+    
+          return true;
+            }
+
+    </script>
+</body>
+</html>
